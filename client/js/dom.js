@@ -1,0 +1,25 @@
+// DOM element references
+export const joinScreen = document.getElementById('join-screen');
+export const lobbyScreen = document.getElementById('lobby-screen');
+export const gameScreen = document.getElementById('game-screen');
+export const playerNameInput = document.getElementById('player-name');
+export const joinBtn = document.getElementById('join-btn');
+export const joinError = document.getElementById('join-error');
+export const statusMessage = document.getElementById('status-message');
+export const playerList = document.getElementById('player-list');
+export const playerCount = document.getElementById('player-count');
+export const startBtn = document.getElementById('start-btn');
+export const waitingMessage = document.getElementById('waiting-message');
+export const arena = document.getElementById('arena');
+export const scoreboard = document.getElementById('scoreboard');
+export const timerDisplay = document.getElementById('timer');
+export const gameOverOverlay = document.getElementById('game-over-overlay');
+export const gameOverWinner = document.getElementById('game-over-winner');
+export const gameOverLeaderboard = document.getElementById('game-over-leaderboard');
+export const playAgainBtn = document.getElementById('play-again-btn');
+export const backToLobbyBtn = document.getElementById('back-to-lobby-btn');
+export const pauseBtn = document.getElementById('pause-btn');
+export const resumeBtn = document.getElementById('resume-btn');
+export const quitBtn = document.getElementById('quit-btn');
+export const pauseOverlay = document.getElementById('pause-overlay');
+export const pausedByName = document.getElementById('paused-by-name');

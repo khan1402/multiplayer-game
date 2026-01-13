@@ -1,0 +1,6 @@
+# flyctl launch added from server/.gitignore
+server/**/node_modules
+server/**/npm-debug.log*
+server/**/.env
+server/**/.DS_Store
+fly.toml

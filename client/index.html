@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Game - Multiplayer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Join Screen -->
+  <div id="join-screen" class="screen active">
+    <div class="container">
+      <h1>Join Game</h1>
+      <div class="form-group">
+        <label for="player-name">Player Name</label>
+        <input type="text" id="player-name" placeholder="Enter your name (2-16 chars)" maxlength="16">
+      </div>
+      <button id="join-btn">Join</button>
+      <div id="join-error" class="error-message"></div>
+    </div>
+  </div>
+
+  <!-- Lobby Screen -->
+  <div id="lobby-screen" class="screen">
+    <div class="container">
+      <h1>Lobby</h1>
+      <div id="status-message" class="status-message"></div>
+      <div class="lobby-content">
+        <div class="players-section">
+          <h2>Players (<span id="player-count">0</span>/4)</h2>
+          <ul id="player-list" class="player-list"></ul>
+        </div>
+        <div class="game-rules-section">
+          <h2>Game Rules</h2>
+          <ul class="game-rules-list">
+            <li>Move using WASD or Arrow keys</li>
+            <li>Collect Coins to increase your score</li>
+            <li>The game ends when the timer reaches 0</li>
+            <li>⚡ Boost: temporarily increases your movement speed</li>
+            <li>🐢 Slow: temporarily slows other players</li>
+            <li>The player with the highest score at the end wins (ties allowed)</li>
+          </ul>
+        </div>
+        <div class="actions-section">
+          <button id="start-btn" class="start-btn" style="display: none;">Start Game</button>
+          <p id="waiting-message" class="waiting-message">Waiting for players...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen">
+    <div class="container">
+      <div class="game-header">
+        <h1>Game</h1>
+      </div>
+      <p class="controls-hint">Use WASD / Arrow keys to move</p>
+      <div class="game-layout">
+        <div class="sidebar">
+          <div class="timer-container">
+            <span class="timer-label">Time:</span>
+            <span id="timer" class="timer">60</span>
+          </div>
+          <div class="game-menu">
+            <button id="pause-btn" class="game-menu-btn">Pause</button>
+          </div>
+          <div id="scoreboard" class="scoreboard"></div>
+        </div>
+        <div class="arena-wrap">
+          <div id="arena" class="arena"></div>
+        </div>
+      </div>
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="pause-overlay" style="display: none;">
+        <div class="pause-message">
+          <h2>PAUSED</h2>
+          <p id="paused-by-text">by <span id="paused-by-name"></span></p>
+          <div class="pause-buttons">
+            <button id="resume-btn" class="game-menu-btn">Resume</button>
+            <button id="quit-btn" class="game-menu-btn quit-btn">Quit</button>
+          </div>
+        </div>
+      </div>
+      <!-- Game Over Overlay -->
+      <div id="game-over-overlay" class="game-over-overlay" style="display: none;">
+        <div class="game-over-content">
+          <h2 id="game-over-winner">Winner</h2>
+          <h3>Final Scores</h3>
+          <div id="game-over-leaderboard" class="leaderboard"></div>
+          <div class="game-over-buttons">
+            <button id="play-again-btn" class="play-again-btn">Play Again</button>
+            <button id="back-to-lobby-btn" class="back-to-lobby-btn">Back to Lobby</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
+
