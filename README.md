@@ -32,7 +32,7 @@ web game/
         └── messages.js    # Message broadcasting
 ```
 
-## How to Run
+## How to Run Locally
 
 ### Step 1: Start the Server
 
@@ -41,31 +41,42 @@ Open a terminal in the project root and run:
 ```bash
 cd server
 npm install  # Only needed once, installs dependencies (includes Express)
-node server.js
-```
-
-Or use npm script:
-```bash
-cd server
 npm start
 ```
-
-The server will start and serve the game UI directly. It uses `process.env.PORT` (for Render deployment) or falls back to port 8080 (for local development).
+The server will start and serve the game UI directly. It uses `process.env.PORT` (when set) or falls back to port 3000.
 
 You should see:
 ```
-Web-game server running on port 8080
-WebSocket server running on port 8080
+Web-game server running on port 3000
+WebSocket server running on port 3000
 ```
 
 ### Step 2: Open the Game
 
 Simply open your browser and navigate to the server URL:
 
-- **Local development:** `http://localhost:8080`
+- **Local development (single server):** `http://localhost:3000`
 - **Render deployment:** Your Render service URL (e.g., `https://your-app.onrender.com`)
 
 The server automatically serves all client files (HTML, CSS, JavaScript) from the `/client` directory.
+
+### Optional: Client on 3000, Server on 8080
+
+If you prefer running the client separately:
+
+1. Start the server on 8080:
+```bash
+cd server
+PORT=8080 npm start
+```
+
+2. Serve the client on 3000:
+```bash
+cd client
+python3 -m http.server 3000
+```
+
+3. Open: `http://localhost:3000`
 
 ### Step 3: Play!
 
@@ -103,6 +114,20 @@ The server is configured to work on Render:
 4. All client files are served from the `/client` directory
 5. WebSocket connections work on the same port as HTTP
 
+## Deployment (Fly.io)
+
+Fly uses the Dockerfile in the repo root:
+
+1. Deploy: `flyctl deploy`
+2. The app listens on `process.env.PORT` (default 3000)
+3. WebSocket runs on the same port as HTTP
+
+## Online Play
+
+Share this URL so players can join from any browser:
+
+https://web-game-winter-snow-2510.fly.dev/
+
 ### File Structure Notes
 
 - Old `client/client.js` can be deleted (kept as reference)
@@ -123,8 +148,8 @@ The server is configured to work on Render:
 
 **WebSocket connection errors:**
 - Ensure server is running
-- Check that `WS_URL` in `client/js/config.js` matches the server URL and port
-- On Render, use `wss://` (secure WebSocket) if deploying with HTTPS
+- WebSocket URL is derived from the current page (no hardcoded host)
+- On HTTPS deployments, the client uses `wss://`
 - The WebSocket server runs on the same port as the HTTP server
 
 **Render deployment issues:**
