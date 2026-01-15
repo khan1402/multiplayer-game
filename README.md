@@ -50,6 +50,7 @@ You should see:
 Web-game server running on port 3000
 WebSocket server running on port 3000
 ```
+Note: The server defaults to port 3000. If you run with `PORT=8080`, it will listen on port 8080 instead.
 
 ### Step 2: Open the Game
 
