@@ -3,27 +3,23 @@ import { showError } from './ui.js';
 let ws = null;
 let messageHandler = null;
 
-// Connect to WebSocket
+// Connect to WebSocket (same-origin, dynamic host+port)
 export function connect() {
   // Close existing connection if any
   if (ws && ws.readyState !== WebSocket.CLOSED) {
     ws.close();
   }
-  
-  // Build WebSocket URL: use localhost:8080 for dev (client on 3000), same-origin for production
-  let wsUrl;
-  if (location.hostname === 'localhost' && location.port === '3000') {
-    // Local dev: client on 3000, server on 8080
-    wsUrl = 'ws://localhost:8080';
-  } else {
-    // Production: same origin (Fly.io / Render)
-    const wsProtocol = (location.protocol === "https:") ? "wss" : "ws";
-    wsUrl = `${wsProtocol}://${location.host}`;
-  }
+
+  // Always connect back to the same host+port that served the page
+  // http  -> ws
+  // https -> wss
+  const wsProtocol = (location.protocol === 'https:') ? 'wss' : 'ws';
+  const wsUrl = `${wsProtocol}://${location.host}`;
+
   ws = new WebSocket(wsUrl);
 
   ws.onopen = () => {
-    console.log('Connected to server');
+    console.log('Connected to server:', wsUrl);
   };
 
   ws.onerror = (error) => {
@@ -36,17 +32,16 @@ export function connect() {
     // Optionally reconnect or show message
   };
 
-  // Set up message handler if it was already registered
-  if (messageHandler) {
-    ws.onmessage = (event) => {
-      try {
-        const message = JSON.parse(event.data);
-        messageHandler(message);
-      } catch (error) {
-        console.error('Error parsing message:', error);
-      }
-    };
-  }
+  // Attach handler if already registered
+  ws.onmessage = (event) => {
+    if (!messageHandler) return;
+    try {
+      const message = JSON.parse(event.data);
+      messageHandler(message);
+    } catch (error) {
+      console.error('Error parsing message:', error);
+    }
+  };
 
   return ws;
 }
@@ -59,11 +54,14 @@ export function getWebSocket() {
 // Set WebSocket message handler (called from main.js)
 export function setMessageHandler(handler) {
   messageHandler = handler;
+
+  // If already connected, ensure handler is attached
   if (ws) {
     ws.onmessage = (event) => {
+      if (!messageHandler) return;
       try {
         const message = JSON.parse(event.data);
-        handler(message);
+        messageHandler(message);
       } catch (error) {
         console.error('Error parsing message:', error);
       }

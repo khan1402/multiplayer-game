@@ -1,4 +1,4 @@
-import { DEBUG, WS_URL } from './config.js';
+import { DEBUG } from './config.js';
 import { setMyId, getMyId, getCurrentScreen } from './state.js';
 import * as dom from './dom.js';
 import { connect, setMessageHandler, send, getWebSocket } from './ws.js';

@@ -1,6 +1,7 @@
 # Web Game - Multiplayer DOM Game
 
-A real-time multiplayer browser game built with vanilla JavaScript and WebSockets.
+A real-time multiplayer browser game built with vanilla JavaScript and WebSockets.  
+The game uses a **single server** where HTTP and WebSocket traffic run on the **same port**, ensuring simple deployment and consistent behavior across environments.
 
 ## Project Structure
 
@@ -43,14 +44,20 @@ cd server
 npm install  # Only needed once, installs dependencies (includes Express)
 npm start
 ```
-The server will start and serve the game UI directly. It uses `process.env.PORT` (when set) or falls back to port 3000.
+The server:
+
+Uses `process.env.PORT` when provided
+
+Falls back to port 3000 by default
+
+Serves both HTTP and WebSocket traffic on the same port
 
 You should see:
 ```
 Web-game server running on port 3000
 WebSocket server running on port 3000
 ```
-Note: The server defaults to port 3000. If you run with `PORT=8080`, it will listen on port 8080 instead.
+Note: If you start the server with `PORT=8080`, both HTTP and WebSocket will run on port 8080.
 
 ### Step 2: Open the Game
 
@@ -64,7 +71,6 @@ The server automatically serves all client files (HTML, CSS, JavaScript) from th
 ### Optional: Client on 3000, Server on 8080
 
 If you prefer running the client separately:
-Note: When the client is on `http://localhost:3000`, it will connect to `ws://localhost:8080` for WebSocket (dev split mode).
 
 1. Start the server on 8080:
 ```bash
@@ -97,7 +103,7 @@ python3 -m http.server 3000
 
 This project uses:
 - **Client**: ES6 modules (native browser support)
-- **Server**: CommonJS (Node.js native) with Express for static file serving
+- **Server**: CommonJS (Node.js native) with Express + ws
 
 No bundler, transpiler, or build step needed! Just run the server and open it in a browser.
 
@@ -129,12 +135,6 @@ Fly uses the Dockerfile in the repo root:
 Share this URL so players can join from any browser:
 
 https://web-game-winter-snow-2510.fly.dev/
-
-### File Structure Notes
-
-- Old `client/client.js` can be deleted (kept as reference)
-- Old `server/src/server.js` can be deleted (kept as reference)
-- All functionality is now in the modular structure
 
 ## Troubleshooting
 
