@@ -68,23 +68,6 @@ Simply open your browser and navigate to the server URL:
 
 The server automatically serves all client files (HTML, CSS, JavaScript) from the `/client` directory.
 
-### Optional: Client on 3000, Server on 8080
-
-If you prefer running the client separately:
-
-1. Start the server on 8080:
-```bash
-cd server
-PORT=8080 npm start
-```
-
-2. Serve the client on 3000:
-```bash
-cd client
-python3 -m http.server 3000
-```
-
-3. Open: `http://localhost:3000`
 
 ### Step 3: Play!
 
