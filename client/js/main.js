@@ -12,6 +12,11 @@ import { initAudio } from './audio.js';
 // Handle incoming messages
 function handleMessage(message) {
   const { type, payload } = message;
+  // Debug: track state messages per second
+  if (!handleMessage._stateCount) {
+    handleMessage._stateCount = 0;
+    handleMessage._stateLastTs = performance.now();
+  }
 
   switch (type) {
     case 'error':
@@ -49,6 +54,16 @@ function handleMessage(message) {
       break;
 
     case 'state':
+      // Debug: log msgs/sec for state updates
+      handleMessage._stateCount += 1;
+      const now = performance.now();
+      const elapsedMs = now - handleMessage._stateLastTs;
+      if (elapsedMs >= 1000) {
+        const rate = (handleMessage._stateCount / (elapsedMs / 1000)).toFixed(1);
+        console.log(`[STATE_RATE] ${rate} msgs/sec`);
+        handleMessage._stateCount = 0;
+        handleMessage._stateLastTs = now;
+      }
       updateGameState(payload);
       break;
 

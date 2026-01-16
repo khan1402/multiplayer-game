@@ -19,7 +19,7 @@ module.exports = {
   PLAYER_SIZE: 28,
   ITEM_SIZE: 18,
   BASE_SPEED: 6, // pixels per tick
-  TICK_INTERVAL: 50, // 20 ticks per second
+  TICK_INTERVAL: 16, // ~60 ticks per second
   GAME_DURATION: 60, // seconds
   MAX_ITEMS: 8, // keep this many items alive
   EFFECT_DURATION: 5000, // milliseconds (5 seconds)

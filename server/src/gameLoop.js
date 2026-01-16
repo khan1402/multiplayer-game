@@ -24,7 +24,9 @@ function gameTick() {
     }
     
     // Calculate current speed with multiplier (boost = 2x, slow = 0.5x, normal = 1x)
-    const currentSpeed = config.BASE_SPEED * (player.speedMultiplier || 1);
+    // Scale by tick interval to keep movement per second consistent
+    const tickScale = config.TICK_INTERVAL / 50;
+    const currentSpeed = config.BASE_SPEED * (player.speedMultiplier || 1) * tickScale;
     
     const input = player.input || { up: false, down: false, left: false, right: false };
     

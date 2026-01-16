@@ -4,7 +4,23 @@ import { DEBUG } from './config.js';
 import * as dom from './dom.js';
 
 // Render loop using requestAnimationFrame
+let fpsLastTime = performance.now();
+let fpsFrames = 0;
+function updateFpsMeter(now) {
+  const fpsEl = document.getElementById('fps-meter');
+  if (!fpsEl) return;
+  fpsFrames += 1;
+  const elapsed = now - fpsLastTime;
+  if (elapsed >= 1000) {
+    const fps = (fpsFrames / (elapsed / 1000)).toFixed(1);
+    fpsEl.textContent = `FPS: ${fps}`;
+    fpsFrames = 0;
+    fpsLastTime = now;
+  }
+}
+
 function render() {
+  const now = performance.now();
   // Update all player positions
   for (const [id, player] of gameState.players.entries()) {
     updatePlayerPosition(id, player.x, player.y);
@@ -19,6 +35,8 @@ function render() {
   if (DEBUG && gameState.players.size > 0) {
     debugBoundary();
   }
+
+  updateFpsMeter(now);
   
   setRenderAnimationFrame(requestAnimationFrame(render));
 }
