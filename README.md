@@ -64,6 +64,7 @@ The server automatically serves all client files (HTML, CSS, JavaScript) from th
 ### Optional: Client on 3000, Server on 8080
 
 If you prefer running the client separately:
+Note: When the client is on `http://localhost:3000`, it will connect to `ws://localhost:8080` for WebSocket (dev split mode).
 
 1. Start the server on 8080:
 ```bash
