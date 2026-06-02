@@ -1,3 +1,5 @@
+> 🤝 **Collaborative Project** — Built in equal partnership with [@mahmoudahmed](https://gitea.kood.tech/mahmoudahmed) as part of the Kood/Sisu software development programme.
+
 # Web Game - Multiplayer DOM Game
 
 A real-time multiplayer browser game built with vanilla JavaScript and WebSockets.  
